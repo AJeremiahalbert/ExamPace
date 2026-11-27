@@ -1,4 +1,4 @@
-ExamPace database schema (SQLite)
+-- ExamPace database schema (SQLite)
 
 CREATE TABLE IF NOT EXISTS users (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
