@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+
+{% block title %}Sorry{% endblock %}
+
+{% block main %}
+<div class="text-center py-5">
+    <div class="display-3 fw-bold text-muted">{{ code }}</div>
+    <p class="lead mt-3">Sorry, {{ message }}.</p>
+    <a href="javascript:history.back()" class="btn btn-outline-secondary mt-2">Go back</a>
+</div>
+{% endblock %}

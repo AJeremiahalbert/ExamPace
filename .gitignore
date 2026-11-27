@@ -1,0 +1,7 @@
+__pycache__/
+flask_session/
+planner.db
+.venv/
+venv/
+.env
+.vscode/

@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block title %}Timetable{% endblock %}
+
+{% block main %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <h1 class="h3 mb-0">Timetable</h1>
+        {% if hidden_past %}
+        <a class="small" href="/timetable?past=1">Show {{ hidden_past }} past day{{ 's' if hidden_past != 1 }}</a>
+        {% elif show_past %}
+        <a class="small" href="/timetable">Hide past days</a>
+        {% endif %}
+    </div>
+    <div class="d-flex gap-2">
+        <a href="#today" class="btn btn-outline-secondary">Jump to today</a>
+        <form action="/generate" method="post">
+            <button class="btn btn-primary" type="submit">Regenerate</button>
+        </form>
+    </div>
+</div>
+
+{% if not has_sessions %}
+<div class="text-center py-5 text-muted">
+    No study sessions yet. Add your courses, then press <strong>Regenerate</strong>.
+</div>
+{% endif %}
+
+{% for day in timeline %}
+<section class="day-block mb-3 {% if day.is_today %}is-today{% endif %} {% if day.is_past %}is-past{% endif %}"
+         {% if day.is_today %}id="today"{% endif %}>
+    <div class="d-flex justify-content-between align-items-baseline mb-1">
+        <h2 class="h6 mb-0">
+            {{ day.label }}
+            {% if day.is_today %}<span class="badge text-bg-primary ms-1">Today</span>{% endif %}
+        </h2>
+        {% if day.total %}<span class="small text-muted">{{ day.total | hm }}</span>{% endif %}
+    </div>
+    {% for code in day.exams %}
+    <div class="exam-banner">📝 <strong>{{ code }}</strong> exam</div>
+    {% endfor %}
+    {% if day.sessions %}
+    <ul class="list-group">
+        {% set can_mark = day.is_today or day.is_past %}
+        {% set next = "/timetable" ~ ("?past=1" if show_past else "") ~ ("#today" if day.is_today else "") %}
+        {% for s in day.sessions %}
+            {% include "session_row.html" %}
+        {% endfor %}
+    </ul>
+    {% endif %}
+</section>
+{% endfor %}
+{% endblock %}

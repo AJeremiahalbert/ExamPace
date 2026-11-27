@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Settings{% endblock %}
+
+{% block main %}
+<div class="auth-card mx-auto">
+    <h1 class="h3 mb-1">Daily study time</h1>
+    <p class="text-muted mb-4">How many hours can you realistically study each day? The planner shares this time between your courses.</p>
+    <form action="/settings" method="post">
+        <label class="form-label" for="daily_hours">Hours per day</label>
+        <div class="input-group mb-2">
+            <input class="form-control" id="daily_hours" name="daily_hours" type="number"
+                   min="0.5" max="12" step="0.25" required value="{{ daily_hours }}">
+            <span class="input-group-text">hours</span>
+        </div>
+        <p class="small text-muted">Between 0.5 and 12. No single course gets more than 2 hours on a normal day, except the day before its exam.</p>
+        <button class="btn btn-primary w-100" type="submit">Save</button>
+    </form>
+    <form action="/generate" method="post" class="mt-3">
+        <button class="btn btn-outline-primary w-100" type="submit">Regenerate plan with these hours →</button>
+    </form>
+</div>
+{% endblock %}

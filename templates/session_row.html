@@ -1,0 +1,24 @@
+{# One study session with done/missed buttons. Needs `s` (session) and `next` (return path). #}
+<li class="list-group-item session-row status-{{ s.status }} d-flex align-items-center gap-2">
+    <div class="flex-grow-1">
+        <strong>{{ s.code }}</strong>
+        {% if s.title %}<span class="small text-muted d-none d-sm-inline">· {{ s.title }}</span>{% endif %}
+        <div class="small text-muted">{{ s.minutes | hm }}</div>
+    </div>
+    {% if s.status == "done" %}
+        <span class="badge text-bg-success">Done</span>
+    {% elif s.status == "missed" %}
+        <span class="badge text-bg-danger">Missed</span>
+    {% endif %}
+    {% if can_mark %}
+    <form action="/sessions/{{ s.id }}/status" method="post" class="d-flex gap-1">
+        <input type="hidden" name="next" value="{{ next }}">
+        {% if s.status != "done" %}
+        <button class="btn btn-sm btn-success" name="status" value="done" type="submit" title="Mark done">✓<span class="d-none d-sm-inline"> Done</span></button>
+        {% endif %}
+        {% if s.status != "missed" %}
+        <button class="btn btn-sm btn-outline-danger" name="status" value="missed" type="submit" title="Mark missed and rebalance">✗<span class="d-none d-sm-inline"> Missed</span></button>
+        {% endif %}
+    </form>
+    {% endif %}
+</li>

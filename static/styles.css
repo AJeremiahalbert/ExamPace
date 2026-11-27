@@ -1,0 +1,94 @@
+/* ExamPace styles. AI-assisted: drafted with help from Claude (Anthropic), reviewed by the author. */
+
+:root {
+    --ep-ink: #1f2a37;
+    --ep-accent: #0f766e;
+    --ep-accent-soft: #e6f4f2;
+    --ep-warn: #b45309;
+    --bs-primary: #0f766e;
+    --bs-primary-rgb: 15, 118, 110;
+    --bs-link-color: #0f766e;
+    --bs-link-color-rgb: 15, 118, 110;
+}
+
+body {
+    background: #f7f8fa;
+    color: var(--ep-ink);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--ep-accent);
+    --bs-btn-border-color: var(--ep-accent);
+    --bs-btn-hover-bg: #0b5f59;
+    --bs-btn-hover-border-color: #0b5f59;
+    --bs-btn-active-bg: #0b5f59;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--ep-accent);
+    --bs-btn-border-color: var(--ep-accent);
+    --bs-btn-hover-bg: var(--ep-accent);
+    --bs-btn-hover-border-color: var(--ep-accent);
+    --bs-btn-active-bg: var(--ep-accent);
+}
+
+.navbar-brand { font-weight: 700; letter-spacing: -0.02em; }
+.brand-accent { color: var(--ep-accent); }
+.nav-link.active { color: var(--ep-accent) !important; font-weight: 600; }
+
+.auth-card {
+    max-width: 420px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 2rem;
+}
+
+.card { border-color: #e5e7eb; border-radius: 12px; }
+
+.countdown-card {
+    background: var(--ep-accent);
+    color: #fff;
+    border: none;
+}
+
+.exam-chip {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+}
+.exam-chip.soon { border-color: var(--ep-warn); color: var(--ep-warn); }
+
+.day-block {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 0.75rem;
+    scroll-margin-top: 80px;
+}
+.day-block.is-today {
+    border: 2px solid var(--ep-accent);
+    background: var(--ep-accent-soft);
+}
+.day-block.is-past { opacity: 0.75; }
+
+.exam-banner {
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 8px;
+    padding: 0.4rem 0.75rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.session-row.status-done { background: #f0fdf4; }
+.session-row.status-missed { background: #fef2f2; }
+.session-row.status-done strong,
+.session-row.status-missed strong { text-decoration: line-through; opacity: 0.7; }
+
+@media (max-width: 576px) {
+    main.container { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .auth-card { padding: 1.25rem; }
+}

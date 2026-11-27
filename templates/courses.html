@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+
+{% block title %}Courses{% endblock %}
+
+{% block main %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <h1 class="h3 mb-0">Your courses</h1>
+        <p class="text-muted mb-0">Studying {{ (daily_hours * 60) | hm }} a day · <a href="/settings">change</a></p>
+    </div>
+    {% if courses %}
+    <form action="/generate" method="post">
+        <button class="btn btn-primary" type="submit">Generate plan →</button>
+    </form>
+    {% endif %}
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h6 text-uppercase text-muted mb-3">Add a course</h2>
+        <form action="/courses" method="post">
+            {% include "course_fields.html" %}
+            <button class="btn btn-outline-primary mt-3" type="submit">Add course</button>
+        </form>
+    </div>
+</div>
+
+{% if courses %}
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th class="text-center">Units</th>
+                <th class="text-center d-none d-sm-table-cell">Difficulty</th>
+                <th class="text-center d-none d-sm-table-cell">Confidence</th>
+                <th class="text-center" title="units × difficulty × (6 − confidence)">Priority</th>
+                <th>Exam</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in courses %}
+            <tr class="{% if c.days_left < 1 %}text-muted{% endif %}">
+                <td>
+                    <strong>{{ c.code }}</strong>
+                    {% if c.title %}<div class="small text-muted">{{ c.title }}</div>{% endif %}
+                </td>
+                <td class="text-center">{{ c.units }}</td>
+                <td class="text-center d-none d-sm-table-cell">{{ c.difficulty }}</td>
+                <td class="text-center d-none d-sm-table-cell">{{ c.confidence }}</td>
+                <td class="text-center"><span class="badge text-bg-light border">{{ c.score }}</span></td>
+                <td>
+                    {{ c.exam_date }}
+                    <div class="small text-muted">
+                        {% if c.days_left > 1 %}in {{ c.days_left }} days{% elif c.days_left == 1 %}tomorrow{% elif c.days_left == 0 %}today{% else %}done{% endif %}
+                    </div>
+                </td>
+                <td class="text-end text-nowrap">
+                    <a href="/courses/{{ c.id }}/edit" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <form action="/courses/{{ c.id }}/delete" method="post" class="d-inline"
+                          onsubmit="return confirm('Delete {{ c.code }} and all its study sessions?');">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<p class="small text-muted">Priority = units × difficulty × (6 − confidence). Higher priority and sooner exams get more study time.</p>
+{% else %}
+<p class="text-muted text-center py-4">No courses yet. Add your first one above.</p>
+{% endif %}
+{% endblock %}

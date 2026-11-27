@@ -1,0 +1,98 @@
+{% extends "layout.html" %}
+
+{% block title %}Today{% endblock %}
+
+{% block main %}
+{% if not has_courses %}
+<div class="text-center py-5">
+    <h1 class="h3">Let's plan your exams</h1>
+    <p class="text-muted">Add each course with its exam date, units, difficulty and how confident you feel. ExamPace does the rest.</p>
+    <a href="/courses" class="btn btn-primary">Add your courses →</a>
+</div>
+{% else %}
+
+<div class="row g-3 mb-4">
+    <div class="col-12 col-md-6">
+        <div class="card h-100 countdown-card">
+            <div class="card-body">
+                <div class="small text-uppercase opacity-75">Next exam</div>
+                {% if next_exam %}
+                <div class="display-6 fw-bold">{{ next_exam.code }}</div>
+                <div class="fs-5">
+                    {% if next_exam.days_left == 0 %}is today. Good luck!
+                    {% elif next_exam.days_left == 1 %}is tomorrow
+                    {% else %}in <strong>{{ next_exam.days_left }}</strong> days{% endif %}
+                </div>
+                <div class="small opacity-75">{{ next_exam.exam_date }}</div>
+                {% else %}
+                <div class="fs-4">No upcoming exams 🎉</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="small text-uppercase text-muted">Today's study</div>
+                <div class="display-6 fw-bold">{{ today_done | hm }} <span class="fs-5 text-muted fw-normal">of {{ today_total | hm }}</span></div>
+                <div class="progress mt-2" role="progressbar" aria-label="Today's progress">
+                    <div class="progress-bar bg-success" style="width: {{ (100 * today_done / today_total) | round | int if today_total else 0 }}%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h5 mb-2">Today</h2>
+{% if todays %}
+<ul class="list-group mb-4">
+    {% set can_mark = true %}
+    {% set next = "/" %}
+    {% for s in todays %}
+        {% include "session_row.html" %}
+    {% endfor %}
+</ul>
+{% elif not has_plan %}
+<div class="alert alert-light border mb-4">
+    You have courses but no plan yet.
+    <form action="/generate" method="post" class="d-inline">
+        <button class="btn btn-sm btn-primary ms-2" type="submit">Generate plan</button>
+    </form>
+</div>
+{% else %}
+<p class="text-muted mb-4">Nothing scheduled today. Rest up, or check the <a href="/timetable">timetable</a>.</p>
+{% endif %}
+
+{% if upcoming %}
+<h2 class="h5 mb-2">Upcoming exams</h2>
+<div class="d-flex flex-wrap gap-2 mb-4">
+    {% for c in upcoming %}
+    <span class="exam-chip {% if c.days_left <= 3 %}soon{% endif %}">
+        <strong>{{ c.code }}</strong> · {% if c.days_left == 0 %}today{% elif c.days_left == 1 %}tomorrow{% else %}{{ c.days_left }}d{% endif %}
+    </span>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if has_plan %}
+<h2 class="h5 mb-2">Progress by course</h2>
+<div class="card">
+    <ul class="list-group list-group-flush">
+        {% for p in progress %}
+        <li class="list-group-item">
+            <div class="d-flex justify-content-between small">
+                <strong>{{ p.code }}</strong>
+                <span class="text-muted">{{ p.done | hm }} done of {{ p.planned | hm }} planned
+                    {% if p.missed %}· <span class="text-danger">{{ p.missed | hm }} missed</span>{% endif %}</span>
+            </div>
+            <div class="progress mt-1" style="height: 6px;" role="progressbar" aria-label="{{ p.code }} progress">
+                <div class="progress-bar bg-success" style="width: {{ p.pct }}%"></div>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+{% endif %}
+{% endblock %}

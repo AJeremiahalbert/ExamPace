@@ -1,0 +1,46 @@
+{# Shared course form fields for courses.html and edit_course.html. `course` may be undefined (add form). #}
+<div class="row g-3">
+    <div class="col-6 col-md-3">
+        <label class="form-label" for="code">Course code</label>
+        <input class="form-control" id="code" name="code" placeholder="CSC 225" maxlength="20" required
+               value="{{ course.code if course else '' }}">
+    </div>
+    <div class="col-6 col-md-5">
+        <label class="form-label" for="title">Title <span class="text-muted small">(optional)</span></label>
+        <input class="form-control" id="title" name="title" placeholder="Computational Methods" maxlength="100"
+               value="{{ course.title if course and course.title else '' }}">
+    </div>
+    <div class="col-6 col-md-2">
+        <label class="form-label" for="units">Units</label>
+        <select class="form-select" id="units" name="units" required>
+            {% for u in range(1, 7) %}
+            <option value="{{ u }}" {% if (course and course.units == u) or (not course and u == 3) %}selected{% endif %}>{{ u }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-6 col-md-2">
+        <label class="form-label" for="exam_date">Exam date</label>
+        <input class="form-control" id="exam_date" name="exam_date" type="date" min="{{ today_iso }}" required
+               value="{{ course.exam_date if course else '' }}">
+    </div>
+    <div class="col-12 col-md-6">
+        <label class="form-label d-block">Difficulty <span class="text-muted small">(1 easy – 5 very hard)</span></label>
+        <div class="btn-group w-100" role="group">
+            {% for v in range(1, 6) %}
+            <input type="radio" class="btn-check" name="difficulty" id="diff{{ v }}" value="{{ v }}" required
+                   {% if (course and course.difficulty == v) or (not course and v == 3) %}checked{% endif %}>
+            <label class="btn btn-outline-secondary" for="diff{{ v }}">{{ v }}</label>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-12 col-md-6">
+        <label class="form-label d-block">Confidence <span class="text-muted small">(1 lost – 5 ready)</span></label>
+        <div class="btn-group w-100" role="group">
+            {% for v in range(1, 6) %}
+            <input type="radio" class="btn-check" name="confidence" id="conf{{ v }}" value="{{ v }}" required
+                   {% if (course and course.confidence == v) or (not course and v == 3) %}checked{% endif %}>
+            <label class="btn btn-outline-secondary" for="conf{{ v }}">{{ v }}</label>
+            {% endfor %}
+        </div>
+    </div>
+</div>
