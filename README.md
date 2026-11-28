@@ -1,5 +1,5 @@
 # ExamPace
-#### Video Demo: <URL HERE>
+#### Video Demo: https://youtu.be/cRk-sjZ7DOc
 #### Description:
 
 ExamPace is a Flask web app that turns a student's exam dates, course weights and self-rated confidence into a day-by-day revision timetable, then rebuilds that timetable whenever a study session is missed.
